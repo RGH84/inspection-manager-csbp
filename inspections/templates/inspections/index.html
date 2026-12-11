@@ -1,0 +1,38 @@
+
+{% extends 'inspections/base.html' %}
+
+{% block content %}
+
+    <h2>My inspections</h2>
+
+    <p>
+        <a class="button" href="{% url 'add_inspection' %}">
+            + New inspection
+        </a>
+    </p>
+
+    <form method="get">
+        <input type="text" name="search" value="{{ search }}"
+               placeholder="Search by site name">
+        <button type="submit">Search</button>
+        <a href="{% url 'index' %}">Clear</a>
+    </form>
+
+    {% for inspection in inspections %}
+        <div class="inspection-card">
+            <h3>
+                <a href="{% url 'inspection_detail' inspection.id %}">
+                    {{ inspection.site_name }}
+                </a>
+            </h3>
+
+            <p>Type: {{ inspection.inspection_type }}</p>
+            <p>Inspector: {{ inspection.user.username }}</p>
+            <p>{{ inspection.description }}</p>
+            <p class="muted">Created: {{ inspection.created_at }}</p>
+        </div>
+    {% empty %}
+        <p>No inspections found.</p>
+    {% endfor %}
+
+{% endblock %}

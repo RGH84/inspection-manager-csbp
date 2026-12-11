@@ -1,0 +1,21 @@
+{% extends 'inspections/base.html' %}
+
+{% block content %}
+
+    <div class="inspection-card">
+        <h2>{{ inspection.site_name }}</h2>
+
+        <p><strong>Inspector:</strong> {{ inspection.user.username }}</p>
+        <p><strong>Type:</strong> {{ inspection.inspection_type }}</p>
+        <p><strong>Access code:</strong> {{ inspection.decrypt_access_code }}</p>
+        <p><strong>Description:</strong></p>
+        <p>{{ inspection.description }}</p>
+
+        <p class="muted">Created: {{ inspection.created_at }}</p>
+    </div>
+
+    <a class="button" href="{% url 'index' %}">
+        Back to inspections
+    </a>
+
+{% endblock %}

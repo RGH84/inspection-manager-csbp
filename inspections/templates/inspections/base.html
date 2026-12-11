@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspection Manager</title>
+    <link rel="stylesheet" href="{% static 'inspections/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Inspection Manager</h1>
+
+        {% if user.is_authenticated %}
+            <p>Logged in as: {{ user.username }}</p>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% endif %}
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

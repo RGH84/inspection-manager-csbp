@@ -1,0 +1,18 @@
+{% extends 'inspections/base.html' %}
+
+{% block content %}
+
+    <h2>New inspection</h2>
+
+    <div class="inspection-card">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Save inspection</button>
+        </form>
+
+        <a href="{% url 'index' %}">Back to inspections</a>
+    </div>
+
+{% endblock %}
